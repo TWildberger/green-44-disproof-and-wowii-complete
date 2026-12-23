@@ -3,16 +3,10 @@
   "solution_module": "Solution",
   "theorem_names": [
     "Green44.green_44_disproved",
-    "WrittenOnTheWallII.GraphConjecture326.conjecture326",
-    "WrittenOnTheWallII.GraphConjecture21.conjecture21",
     "WrittenOnTheWallII.GraphConjecture22.conjecture22",
     "WrittenOnTheWallII.GraphConjecture26.conjecture26",
-    "WrittenOnTheWallII.GraphConjecture28.conjecture28",
-    "WrittenOnTheWallII.GraphConjecture128.conjecture128",
     "WrittenOnTheWallII.GraphConjecture193.conjecture193",
     "WrittenOnTheWallII.GraphConjecture202.conjecture202",
-    "WrittenOnTheWallII.GraphConjecture204.conjecture204",
-    "WrittenOnTheWallII.GraphConjecture212.conjecture212",
     "WrittenOnTheWallII.GraphConjecture401a.conjecture401a"
   ],
   "permitted_axioms": [

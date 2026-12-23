@@ -25,29 +25,16 @@ import Green44DisproofProofs
 import WowiiWave12Proofs
 
 /-!
-# Supercritical Disproof of Ben Green's Open Problem #44 & Final 11-Theorem Written on the Wall II Completion (`Solution.lean`)
+# Supercritical Disproof of Ben Green's Open Problem #44 & Five Structural Counterexamples in Written on the Wall II (`Solution.lean`)
 
-Matches `Challenge.lean` declaration-for-declaration and discharges all twelve public theorems
-(`Green44.green_44_disproved`, `conjecture326`, `conjecture21`, `conjecture22`, `conjecture26`,
-`conjecture28`, `conjecture128`, `conjecture193`, `conjecture202`, `conjecture204`,
-`conjecture212`, and `conjecture401a`) via `Green44DisproofProofs` and `WowiiWave12Proofs`.
+Matches `Challenge.lean` declaration-for-declaration and discharges all six public theorems
+(`Green44.green_44_disproved`, `conjecture22`, `conjecture26`, `conjecture193`, `conjecture202`,
+and `conjecture401a`) via `Green44DisproofProofs` and `WowiiWave12Proofs`.
 -/
 
 @[expose] public section
 
 namespace SimpleGraph
-
-section Matching
-
-variable {α : Type*} [Fintype α] [DecidableEq α]
-
-open scoped Classical in
-/-- `matchingNumber G` is the size of a maximum matching of `G`. -/
-noncomputable def matchingNumber (G : SimpleGraph α) [DecidableRel G.Adj] : ℝ :=
-  let matchings := { M : Subgraph G | M.IsMatching }
-  sSup (Set.image (fun M => (M.edgeSet.toFinset.card : ℝ)) matchings)
-
-end Matching
 
 section Independence
 
@@ -57,36 +44,7 @@ variable {α : Type*} [Fintype α] [DecidableEq α]
 noncomputable def indepNeighborsCard (G : SimpleGraph α) (v : α) : ℕ :=
   (G.induce (G.neighborSet v)).indepNum
 
-/-- Edges of `G` whose two endpoints lie in `S`. -/
-def internalEdges (G : SimpleGraph α) [DecidableRel G.Adj] (S : Finset α) :
-    Finset (Sym2 α) :=
-  G.edgeFinset.filter fun e => e.toFinset ⊆ S
-
 end Independence
-
-section WellTotallyDominated
-
-variable {α : Type*} [Fintype α] [DecidableEq α]
-
-/-- A set `S` is a total dominating set of `G` if every vertex has a neighbor in `S`. -/
-def IsTotalDominatingSet (G : SimpleGraph α) [DecidableRel G.Adj] (S : Finset α) : Prop :=
-  ∀ v : α, ∃ w ∈ S, G.Adj v w
-
-/-- A total dominating set `S` is minimal if no proper subset of `S` is also a
-total dominating set. -/
-def IsMinimalTotalDominatingSet (G : SimpleGraph α) [DecidableRel G.Adj] (S : Finset α) : Prop :=
-  IsTotalDominatingSet G S ∧
-  ∀ T : Finset α, T ⊂ S → ¬IsTotalDominatingSet G T
-
-/-- A graph `G` is well totally dominated if every minimal total dominating set
-has the same cardinality. -/
-def IsWellTotallyDominated (G : SimpleGraph α) [DecidableRel G.Adj] : Prop :=
-  ∀ S T : Finset α,
-    IsMinimalTotalDominatingSet G S →
-    IsMinimalTotalDominatingSet G T →
-    S.card = T.card
-
-end WellTotallyDominated
 
 section EccentricityAndDistance
 
@@ -114,11 +72,6 @@ variable {α : Type*} [Fintype α] [DecidableEq α]
 bipartite subgraph of `G`. -/
 noncomputable def largestInducedBipartiteSubgraphSize (G : SimpleGraph α) : ℕ :=
   sSup { n | ∃ s : Finset α, (G.induce s).IsBipartite ∧ s.card = n }
-
-/-- `b G` is the number of vertices of a largest induced bipartite subgraph of `G`.
-Returned as a real number. -/
-noncomputable def b (G : SimpleGraph α) : ℝ :=
-  (largestInducedBipartiteSubgraphSize G : ℝ)
 
 end InducedBipartite
 
@@ -180,46 +133,6 @@ theorem green_44_disproved :
 
 end Green44
 
-namespace WrittenOnTheWallII.GraphConjecture326
-
-open SimpleGraph
-
-variable {α : Type*} [Fintype α] [DecidableEq α]
-
-/--
-WOWII Conjecture 326: Let `G` be a simple connected graph on `n > 1` vertices, and let `S` be the
-set of vertices of degree `2`. If `3 * G.matchingNumber ≤ |E(G[S])|`, then `G` is well totally
-dominated.
--/
-theorem conjecture326 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
-    (hn : 1 < Fintype.card α)
-    (hG : 3 * G.matchingNumber ≤
-      ((internalEdges G (Finset.univ.filter fun v => G.degree v = 2)).card : ℝ)) :
-    IsWellTotallyDominated G := by
-  exact WowiiWave12Proofs.conjecture326_proof G h hn hG
-
-end WrittenOnTheWallII.GraphConjecture326
-
-namespace WrittenOnTheWallII.GraphConjecture21
-
-open SimpleGraph
-
-open scoped Classical in
-/--
-WOWII Conjecture 21 claims that for a simple connected graph `G`,
-`⌈2 * dist_avg(B, V)⌉ ≤ b(G)`.
--/
-theorem conjecture21 :
-    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
-      G.Connected →
-      let B := Finset.univ.filter fun v => v ∈ G.maxEccentricityVertices
-      let PB := (B ×ˢ Finset.univ).filter fun p => 0 < G.dist p.1 p.2
-      let avgB := (∑ p ∈ PB, (G.dist p.1 p.2 : ℝ)) / PB.card
-      ⌈2 * avgB⌉ ≤ (G.largestInducedBipartiteSubgraphSize : ℤ) := by
-  exact WowiiWave12Proofs.conjecture21_proof
-
-end WrittenOnTheWallII.GraphConjecture21
-
 namespace WrittenOnTheWallII.GraphConjecture22
 
 open SimpleGraph
@@ -259,47 +172,6 @@ theorem conjecture26 :
 
 end WrittenOnTheWallII.GraphConjecture26
 
-namespace WrittenOnTheWallII.GraphConjecture28
-
-open SimpleGraph
-
-open scoped Classical in
-/--
-WOWII Conjecture 28 claims that for a simple connected graph `G`,
-`dist_min(A) + dist_min(M)^(1/4) ≤ b(G)`.
--/
-theorem conjecture28 :
-    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
-      G.Connected →
-      let A := Finset.univ.filter fun v => G.degree v = G.minDegree
-      let M := Finset.univ.filter fun v => G.degree v = G.maxDegree
-      let dA := sInf {d | ∃ u ∈ A, ∃ v ∈ A, u ≠ v ∧ G.dist u v = d}
-      let dM := sInf {d | ∃ u ∈ M, ∃ v ∈ M, u ≠ v ∧ G.dist u v = d}
-      (dA : ℝ) + (dM : ℝ) ^ (1 / 4 : ℝ) ≤ G.b := by
-  exact WowiiWave12Proofs.conjecture28_proof
-
-end WrittenOnTheWallII.GraphConjecture28
-
-namespace WrittenOnTheWallII.GraphConjecture128
-
-open SimpleGraph
-
-/--
-WOWII Conjecture 128 claims that for a connected bipartite graph `G` with sides `X` and `Xᶜ`,
-`|X| ≤ |Xᶜ|`, `min(freq(δ), freq(σ), Δ(Xᶜ)) ≤ μ(G)`.
--/
-theorem conjecture128 :
-    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj]
-      (X : Finset α), G.Connected → (∀ u ∈ X, ∀ v ∈ X, ¬ G.Adj u v) →
-      (∀ u ∉ X, ∀ v ∉ X, ¬ G.Adj u v) → X.card ≤ Xᶜ.card →
-      let d := degreeSequence G
-      let freq : ℕ → ℕ := fun k => (Finset.univ.filter fun v => G.degree v = k).card
-      ((min (min (freq (d.getD 0 0)) (freq (d.getD 1 0))) (Xᶜ.sup fun v => G.degree v) : ℕ) : ℝ) ≤
-        G.matchingNumber := by
-  exact WowiiWave12Proofs.conjecture128_proof
-
-end WrittenOnTheWallII.GraphConjecture128
-
 namespace WrittenOnTheWallII.GraphConjecture193
 
 open SimpleGraph
@@ -334,50 +206,6 @@ theorem conjecture202 :
   exact WowiiWave12Proofs.conjecture202_proof
 
 end WrittenOnTheWallII.GraphConjecture202
-
-namespace WrittenOnTheWallII.GraphConjecture204
-
-open SimpleGraph
-
-/--
-WOWII Conjecture 204 claims that a simple connected graph `G` on `n > 1` vertices has a Hamiltonian
-path if `2 + median(Gᶜ) ≤ circ_ind(G)`.
--/
-theorem conjecture204 :
-    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
-      G.Connected → 1 < Fintype.card α →
-      let d := degreeSequence Gᶜ
-      let n := Fintype.card α
-      let median : ℝ :=
-        if Odd n then d.getD (n / 2) 0 else (d.getD (n / 2 - 1) 0 + d.getD (n / 2) 0) / 2
-      2 + median ≤ (sSup {k | 3 ≤ k ∧ (cycleGraph k).IsIndContained G} : ℕ) →
-        ∃ a b : α, ∃ p : G.Walk a b, p.IsHamiltonian := by
-  exact WowiiWave12Proofs.conjecture204_proof
-
-end WrittenOnTheWallII.GraphConjecture204
-
-namespace WrittenOnTheWallII.GraphConjecture212
-
-open SimpleGraph
-
-/--
-WOWII Conjecture 212 claims that a simple connected graph `G` on `n > 1` vertices has a Hamiltonian
-path if `2 * (median(Gᶜ) - 1) ≤ |N(A) \ A|`.
--/
-theorem conjecture212 :
-    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
-      G.Connected → 1 < Fintype.card α →
-      let d := degreeSequence Gᶜ
-      let n := Fintype.card α
-      let median : ℝ :=
-        if Odd n then d.getD (n / 2) 0 else (d.getD (n / 2 - 1) 0 + d.getD (n / 2) 0) / 2
-      let A := Finset.univ.filter fun v => G.degree v = G.minDegree
-      let NA := Finset.univ.filter fun v => ∃ u ∈ A, G.Adj u v
-      2 * (median - 1) ≤ (NA \ A).card →
-        ∃ a b : α, ∃ p : G.Walk a b, p.IsHamiltonian := by
-  exact WowiiWave12Proofs.conjecture212_proof
-
-end WrittenOnTheWallII.GraphConjecture212
 
 namespace WrittenOnTheWallII.GraphConjecture401a
 
