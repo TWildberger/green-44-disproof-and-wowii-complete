@@ -1,0 +1,248 @@
+version: v0.4
+project:
+  name: "Supercritical Disproof of Ben Green's Open Problem 44 and Final 11-Theorem Completion of Written on the Wall II"
+  description: >-
+    Unconditional Lean 4.36.0 stock-Mathlib formalization proving twelve public theorems aligned
+    character-for-character with google-deepmind/formal-conjectures (commit
+    e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88), with 0 placeholders, 0 custom axioms, and 0
+    native_decide:
+    (1) Green44.green_44_disproved (negation of the open @[question] declaration Green44.green_44
+    in FormalConjectures/GreensOpenProblems/44.lean, proving ¬ ∀ N p A, ... → 10 * remaining.card
+    <= N; novelty unknown): at supercritical scale N = 12,000,000 > 5^10 = 9,765,625 (where no
+    single pre-modulus interval can exceed N / 10), selecting the top 1,000 primes p_0 = 2,336,189
+    < ... < p_999 = 2,351,047 certified prime via a depth-8 mod-6 trial-division tree below 1,533
+    with (p 999)^10 < N^9 and upper-half sets A_i = image([(p_i + 1)/2, p_i)) (|A_i| = p_i / 2)
+    leaves five disjoint Moiré intervals I_k = [k * 2351047 + 1, k * 2336189 + 1168094] (k = 0..4)
+    of total size 5,691,890 > N / 10;
+    (2) WrittenOnTheWallII.GraphConjecture326.conjecture326 (universal proof that for every
+    connected finite simple graph G on n > 1 vertices, 3 * G.matchingNumber <= |E(G[S_2])| implies
+    G.IsWellTotallyDominated): proves every nonempty triangle-free graph H with Delta(H) <= 2 has a
+    matching of size k with |E(H)| < 3k, forcing a degree-2 triangle component hence G = K_3;
+    and (3) ten structural counterexample disproofs completing the solved WrittenOnTheWallII
+    catalog: conjecture21 (10-vertex K_4 + K_3 + 3 witness, ceil(2 * 95/27) = 8 > 7 >= b(G)),
+    conjecture22 (newly minimized 15-vertex witness reducing the 42-vertex upstream construction,
+    novelty unknown; ceil(2 * 432/210) = 5 > 4 = ceil(2 * 168/84)), conjecture26 (reduced
+    123-vertex K_82 + K_41 witness reducing the 163-vertex upstream construction by 40 vertices,
+    novelty unknown; dd = 82, ceil(1 + 82^(1/4)) = 5 > 4 >= b(G)), conjecture28 (8-vertex two-K_4
+    witness, 3 + 2^(1/4) > 4 >= b(G)), conjecture128 (minimum-order 6-vertex double star,
+    min(4, 4, 3) = 3 > 2 >= matchingNumber), conjecture193 and conjecture202 (shared 18-vertex
+    2-connected two-lobe chorded-C_8 non-traceable witness with lambda(v) = 2 everywhere and
+    1 + 15 <= 18), conjecture204 (8-vertex 3x5 bipartite non-traceable witness with induced C_6),
+    conjecture212 (11-vertex 2-cut non-traceable witness with 2 * (4 - 1) <= 6), and conjecture401a
+    (Zixuan He's 19-vertex 8-leaf clique-halfgraph witness with gamma_2 >= 10 > 9 = 1 + floor(35 /
+    (74 / 19))).
+  authors:
+  - Tyler Wildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler Wildberger
+classification:
+  arxiv:
+  - math.NT
+  - math.CO
+  msc2020:
+  - '11N35'
+  - '11N36'
+  - '05C69'
+  - '05C70'
+  - '05C45'
+  - '05C12'
+  - '68V20'
+sources:
+- title: "100 Open Problems"
+  authors:
+  - Ben Green
+  type: paper
+  relationship: refutes
+  id: https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf
+  location: "Problem 44"
+  note: >-
+    Poses Open Problem 44 asking whether sieving [1, N] by removing floor(p_i / 2) residue classes
+    modulo 1,000 primes p_1 < ... < p_1000 < N^(9/10) always leaves a set of size at most N / 10.
+    Green44.green_44_disproved refutes this universal inequality (novelty unknown) via a
+    supercritical 5-band Moiré construction at N = 12,000,000 > 5^10 leaving 5,691,890 survivors.
+- title: "A survey of problems in combinatorial number theory"
+  authors:
+  - Paul Erdős
+  type: paper
+  relationship: background
+  id: https://doi.org/10.1016/S0167-5060(08)70704-0
+  location: "Annals of Discrete Mathematics 6 (1980), pp. 89-115"
+  note: >-
+    Background combinatorial number theory reference cited in Green's Problem 44 on large-sieve
+    and half-residue sieving thresholds.
+- title: "Written on the Wall II: Conjectures of Graffiti.pc"
+  authors:
+  - Ermelinda DeLaVina
+  type: web
+  relationship: formalizes
+  id: https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html
+  location: "Conjectures 21, 22, 26, 28, 128, 193, 202, 204, 212, 326, and 401a"
+  note: >-
+    Catalog of Graffiti.pc graph conjectures; this package proves Conjecture 326 universally for
+    all connected nontrivial finite simple graphs and formalizes structural disproofs of
+    Conjectures 21, 22, 26, 28, 128, 193, 202, 204, 212, and 401a.
+- title: "Counterexample to Written on the Wall II Conjecture 401a"
+  authors:
+  - Zixuan He
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.5281/zenodo.24665964
+  location: "Zenodo preprint (doi:10.5281/zenodo.24665964)"
+  note: >-
+    Exhibits the 19-vertex 8-leaf clique-halfgraph counterexample refuting WOWII Conjecture 401a
+    (gamma_2 = 10 > 9 = 1 + floor(35 / (74 / 19))).
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/tree/e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88
+  relationship: aligns_with
+  note: >-
+    Aligns character-for-character with FormalConjectures/GreensOpenProblems/44.lean,
+    FormalConjectures/WrittenOnTheWallII/GraphConjecture{326,21,22,26,28,128,193,202,204,212,401a}.lean,
+    and FormalConjecturesForMathlib/Combinatorics/SimpleGraph/ at google-deepmind/formal-conjectures
+    commit e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88.
+status:
+  scope: >-
+    Complete unconditional Lean 4.36.0 proofs of Green44.green_44_disproved and all eleven target
+    WrittenOnTheWallII theorems (conjecture326, conjecture21, conjecture22, conjecture26,
+    conjecture28, conjecture128, conjecture193, conjecture202, conjecture204, conjecture212, and
+    conjecture401a) over stock Mathlib v4.36.0 (0 placeholders, 0 custom axioms, 0 native_decide).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Carbon
+    framework: Google Antigravity
+    tool_setup: >-
+      Under Tyler Wildberger's direction, Gemini Carbon (running in Google Antigravity) executed the
+      4-worker computational witness-search and supercritical Moiré discovery sweep, drafted and
+      iteratively debugged Green44DisproofProofs.lean, WowiiWave12Proofs.lean, and Solution.lean,
+      and ran compile-time Audit.lean axiom and declaration-skeleton parity checks,
+      Challenge/Solution constant AST parity verification, and external leanchecker --fresh Solution
+      replay.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed for character-for-character definition and theorem-signature parity with
+    google-deepmind/formal-conjectures commit e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88,
+    non-vacuity of sInf/sSup invariants, zero native_decide usage, and standard axiom footprint
+    [propext, Classical.choice, Quot.sound].
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: WrittenOnTheWallII
+  statements:
+  - source: "Ben Green (2024), 100 Open Problems, Problem 44 (negation of open universal N^(9/10) half-residue sieve inequality; novelty unknown)"
+    lean: Green44.green_44_disproved
+    module: Solution
+    status: proved
+    note: >-
+      Proves the exact negation ¬ (∀ N p A, (∀ i, (p i).Prime) → StrictMono p → (p 999)^10 < N^9
+      → (∀ i, (A i).card = (p i) / 2) → 10 * remaining.card <= N) (counterexample novelty unknown).
+      Exhibits supercritical N = 12,000,000 > 5^10 with the top 1,000 primes p_0 = 2,336,189 < ...
+      < p_999 = 2,351,047 certified via a depth-8 mod-6 wheel tree below 1,533 and upper-half
+      residue sets A_i = image([(p_i + 1)/2, p_i)), leaving five disjoint Moiré bands of total
+      cardinality 5,691,890 > N / 10.
+  - source: "DeLaVina WOWII Conjecture 326 (3 * G.matchingNumber <= |E(G[S_2])| implies IsWellTotallyDominated G)"
+    lean: WrittenOnTheWallII.GraphConjecture326.conjecture326
+    module: Solution
+    status: proved
+    note: >-
+      Proves unconditionally for every connected finite simple graph G on n > 1 vertices that
+      3 * G.matchingNumber <= ((internalEdges G {v | G.degree v = 2}).card : ℝ) implies
+      G.IsWellTotallyDominated, via structural edge-accounting induction on triangle-free graphs
+      of maximum degree <= 2 forcing G = K_3, whose minimal total dominating sets all have size 2.
+  - source: "DeLaVina WOWII Conjecture 21 (refutation of ceil(2 * dist_avg(B, V)) <= b(G))"
+    lean: WrittenOnTheWallII.GraphConjecture21.conjecture21
+    module: Solution
+    status: proved
+    note: >-
+      Proves ¬ (∀ α G, G.Connected → ceil(2 * avgB) <= b(G)) via a 10-vertex connected graph
+      partitioned into K_4 = {0, 4, 7, 9}, K_3 = {1, 5, 8}, and {2, 3, 6}, certifying b(G) <= 7
+      while B = {1, 3, 5} yields avgB = 95 / 27 and ceil(2 * 95 / 27) = 8.
+  - source: "DeLaVina WOWII Conjecture 22 (refutation of ceil(2 * dist_avg(V)) <= ceil(2 * dist_avg(B, V)); 15-vertex witness novelty unknown)"
+    lean: WrittenOnTheWallII.GraphConjecture22.conjecture22
+    module: Solution
+    status: proved
+    note: >-
+      Proves ¬ (∀ α G, G.Connected → ceil(2 * G.averageDistance) <= ceil(2 * avgB)) via a newly
+      minimized 15-vertex connected witness (reducing the 42-vertex upstream witness by 2.8x;
+      witness novelty unknown) having diameter 4, periphery B = {0, 1, 5, 6, 7, 8}, avgB = 168 / 84
+      = 2 (ceil(2 * avgB) = 4), and averageDistance = 432 / 210 (ceil(2 * 432 / 210) = 5).
+  - source: "DeLaVina WOWII Conjecture 26 (refutation of ceil(1 + dd(G)^(1/4)) <= b(G); 123-vertex witness novelty unknown)"
+    lean: WrittenOnTheWallII.GraphConjecture26.conjecture26
+    module: Solution
+    status: proved
+    note: >-
+      Proves ¬ (∀ α G, Nontrivial α → G.Connected → ceil(1 + dd(G)^(1/4)) <= b(G)) via a reduced
+      closed-form 123-vertex two-clique graph K_82 + K_41 (reducing the 163-vertex upstream witness
+      by 40 vertices; witness novelty unknown) whose degree image is Finset.Icc 40 121 (dd = 82,
+      ceil(1 + 82^(1/4)) = 5) while two-clique covering forces b(G) <= 4.
+  - source: "DeLaVina WOWII Conjecture 28 (refutation of dist_min(A) + dist_min(M)^(1/4) <= b(G))"
+    lean: WrittenOnTheWallII.GraphConjecture28.conjecture28
+    module: Solution
+    status: proved
+    note: >-
+      Proves ¬ (∀ α G, G.Connected → dA + dM^(1/4) <= G.b) via an 8-vertex connected graph covered
+      by two K_4 cliques {0, 2, 4, 6} and {1, 3, 5, 7} (b(G) <= 4), with min-degree set A = {4, 5}
+      at distance dA = 3 and max-degree set M = {6, 7} at distance dM = 2 (3 + 2^(1/4) > 4).
+  - source: "DeLaVina WOWII Conjecture 128 (refutation of min(freq(delta), freq(sigma), Delta(X^c)) <= matchingNumber(G))"
+    lean: WrittenOnTheWallII.GraphConjecture128.conjecture128
+    module: Solution
+    status: proved
+    note: >-
+      Proves ¬ (∀ α G X, ... → min(min(freq(d_0), freq(d_1)), sup_{X^c} deg) <= G.matchingNumber)
+      via the minimum-order 6-vertex double star with bipartition X = {0, 2, 3}, X^c = {1, 4, 5},
+      degree sequence [1, 1, 1, 1, 3, 3], LHS = min(4, 4, 3) = 3, and vertex-cover certificate
+      {0, 1} bounding G.matchingNumber <= 2.
+  - source: "DeLaVina WOWII Conjecture 193 (refutation of Hamiltonian path under 1 + Sigma(G^c) <= |{v : lambda(v) = lambda_max}|)"
+    lean: WrittenOnTheWallII.GraphConjecture193.conjecture193
+    module: Solution
+    status: proved
+    note: >-
+      Proves ¬ (∀ α G, G.Connected → 1 < n → 1 + Sigma(G^c) <= |M| → ∃ a b p, p.IsHamiltonian) via
+      an 18-vertex two-lobe chorded-C_8 graph joined by length-2 bridges 0-16-8 and 4-17-12, where
+      indepNeighborsCard(v) = 2 for all 18 vertices (|M| = 18 >= 1 + 15) and non-traceability is
+      proved by degree-2 triangle saturation and bridge-crossing parity.
+  - source: "DeLaVina WOWII Conjecture 202 (refutation of Hamiltonian path under lambda_max(G) <= vertexConnectivity(G))"
+    lean: WrittenOnTheWallII.GraphConjecture202.conjecture202
+    module: Solution
+    status: proved
+    note: >-
+      Proves ¬ (∀ α G, G.Connected → 1 < n → sup_v lambda(v) <= G.vertexConnectivity → ∃ a b p,
+      p.IsHamiltonian) on the same 18-vertex two-lobe chorded-C_8 witness, certifying
+      2 <= G.vertexConnectivity across all 18 single-vertex deletions while lambda_max = 2.
+  - source: "DeLaVina WOWII Conjecture 204 (refutation of Hamiltonian path under 2 + median(G^c) <= circ_ind(G))"
+    lean: WrittenOnTheWallII.GraphConjecture204.conjecture204
+    module: Solution
+    status: proved
+    note: >-
+      Proves ¬ (∀ α G, G.Connected → 1 < n → 2 + median(G^c) <= circ_ind(G) → ∃ a b p,
+      p.IsHamiltonian) via an 8-vertex 3x5 connected bipartite graph having complement degree
+      sequence [3, 3, 3, 4, 4, 5, 5, 5] (median = 4), an explicit induced C_6 embedding (2 + 4 <=
+      6 <= circ_ind(G)), and no Hamiltonian walk by 4-pair bipartite pigeonhole.
+  - source: "DeLaVina WOWII Conjecture 212 (refutation of Hamiltonian path under 2 * (median(G^c) - 1) <= |N(A) \\ A|)"
+    lean: WrittenOnTheWallII.GraphConjecture212.conjecture212
+    module: Solution
+    status: proved
+    note: >-
+      Proves ¬ (∀ α G, G.Connected → 1 < n → 2 * (median(G^c) - 1) <= (NA \ A).card → ∃ a b p,
+      p.IsHamiltonian) via an 11-vertex connected graph with complement median 4, min-degree set
+      A = {1, 2, 3, 4, 5} (delta = 2), |N(A) \ A| = |{0, 6, 7, 8, 9, 10}| = 6 >= 6, and a 2-vertex
+      cut {9, 10} isolating three independent vertices {2, 3, 4} to forbid any Hamiltonian walk.
+  - source: "DeLaVina WOWII Conjecture 401a / Zixuan He (2026) (refutation of gamma_2(G) <= 1 + floor(T_max / disp_avg))"
+    lean: WrittenOnTheWallII.GraphConjecture401a.conjecture401a
+    module: Solution
+    status: proved
+    note: >-
+      Proves ¬ (∀ α G, G.Connected → 2 < n → (G.kDominationNumber 2 : ℤ) <= 1 + floor(Tmax /
+      disp_avg)) via Zixuan He's 19-vertex 8-leaf clique-halfgraph witness, proving structurally
+      that all 8 leaves {11..18} plus at least 2 core vertices must lie in any 2-dominating set
+      (gamma_2 >= 10), whereas Tmax = 35 and sum_v disp(v) = 74 give 1 + floor(35 / (74 / 19)) = 9.
+acknowledgements: Mathlib, Lean 4, The Formal Conjectures Authors, Ben Green, Paul Erdős, Ermelinda DeLaVina, and Zixuan He.
