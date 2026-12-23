@@ -64,8 +64,8 @@
 
 ## 2. Specification & Multi-Kernel Audit Summary
 
-1. **Character-for-Character Upstream Definition Parity:**
-   All graph and sieve definitions in `Challenge.lean` and `Solution.lean` (`SimpleGraph.matchingNumber`, `indepNeighborsCard`, `internalEdges`, `IsTotalDominatingSet`, `IsMinimalTotalDominatingSet`, `IsWellTotallyDominated`, `maxEccentricityVertices`, `averageDistance`, `largestInducedBipartiteSubgraphSize`, `b`, `degreeSequence`, `vertexConnectivity`, `IsKDominating`, `kDominationNumber`, and `Green44.green_44_disproved`) match `google-deepmind/formal-conjectures` commit `e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88` verbatim.
+1. **Upstream Definition & Theorem-Signature Alignment:**
+   All copied `SimpleGraph` helper definitions (`SimpleGraph.matchingNumber`, `indepNeighborsCard`, `internalEdges`, `IsTotalDominatingSet`, `IsMinimalTotalDominatingSet`, `IsWellTotallyDominated`, `maxEccentricityVertices`, `averageDistance`, `largestInducedBipartiteSubgraphSize`, `b`, `degreeSequence`, `vertexConnectivity`, `IsKDominating`, `kDominationNumber`) and all eleven `WrittenOnTheWallII` theorem signatures in `Challenge.lean` and `Solution.lean` match `google-deepmind/formal-conjectures` commit `e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88` character-for-character, while `Green44.green_44_disproved` states and proves the logical negation (disproof) of the pinned upstream `@[question]` declaration `Green44.green_44`.
 2. **Non-Vacuity of `sInf` / `sSup` Bounds:**
    Every conditionally complete lattice invariant (`matchingNumber` over `ℝ`, `largestInducedBipartiteSubgraphSize`, `vertexConnectivity`, `kDominationNumber`, induced circumference `sSup`, and `dA` / `dM` `sInf`) is discharged with explicit `BddAbove` / `Nonempty` witnesses so no bound relies on Lean's `0` default for unbounded/empty `sSup` or `sInf`.
 3. **Zero `native_decide` & Fresh Kernel Replay:**

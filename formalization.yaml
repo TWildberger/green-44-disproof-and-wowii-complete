@@ -2,10 +2,12 @@ version: v0.4
 project:
   name: "Supercritical Disproof of Ben Green's Open Problem 44 and Final 11-Theorem Completion of Written on the Wall II"
   description: >-
-    Unconditional Lean 4.36.0 stock-Mathlib formalization proving twelve public theorems aligned
-    character-for-character with google-deepmind/formal-conjectures (commit
-    e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88), with 0 placeholders, 0 custom axioms, and 0
-    native_decide:
+    Unconditional Lean 4.36.0 stock-Mathlib formalization proving twelve public theorems relative
+    to google-deepmind/formal-conjectures (commit e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88) —
+    comprising the logical negation (disproof) Green44.green_44_disproved of the pinned upstream
+    @[question] declaration Green44.green_44 together with character-for-character proofs of all
+    eleven target WrittenOnTheWallII theorem signatures and copied helper definitions — with 0
+    placeholders, 0 custom axioms, and 0 native_decide:
     (1) Green44.green_44_disproved (negation of the open @[question] declaration Green44.green_44
     in FormalConjectures/GreensOpenProblems/44.lean, proving ¬ ∀ N p A, ... → 10 * remaining.card
     <= N; novelty unknown): at supercritical scale N = 12,000,000 > 5^10 = 9,765,625 (where no
@@ -96,10 +98,12 @@ related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures/tree/e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88
   relationship: aligns_with
   note: >-
-    Aligns character-for-character with FormalConjectures/GreensOpenProblems/44.lean,
-    FormalConjectures/WrittenOnTheWallII/GraphConjecture{326,21,22,26,28,128,193,202,204,212,401a}.lean,
-    and FormalConjecturesForMathlib/Combinatorics/SimpleGraph/ at google-deepmind/formal-conjectures
-    commit e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88.
+    Matches FormalConjectures/WrittenOnTheWallII/GraphConjecture{326,21,22,26,28,128,193,202,204,212,401a}.lean
+    and all copied helper definitions from FormalConjecturesForMathlib/Combinatorics/SimpleGraph/
+    character-for-character at google-deepmind/formal-conjectures commit
+    e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88, while Green44.green_44_disproved states and proves
+    the logical negation (disproof) of the pinned upstream @[question] declaration Green44.green_44
+    in FormalConjectures/GreensOpenProblems/44.lean.
 status:
   scope: >-
     Complete unconditional Lean 4.36.0 proofs of Green44.green_44_disproved and all eleven target
@@ -129,10 +133,14 @@ fidelity:
   divergences: []
 review:
   status: >-
-    Reviewed for character-for-character definition and theorem-signature parity with
-    google-deepmind/formal-conjectures commit e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88,
-    non-vacuity of sInf/sSup invariants, zero native_decide usage, and standard axiom footprint
-    [propext, Classical.choice, Quot.sound].
+    Tyler Wildberger reviewed the mathematical statements, witness constructions, character-for-character
+    parity of all copied SimpleGraph helper definitions and the eleven WrittenOnTheWallII theorem
+    signatures with google-deepmind/formal-conjectures commit
+    e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88, the exact logical-negation relationship of
+    Green44.green_44_disproved to upstream Green44.green_44, and non-vacuity of sInf/sSup
+    invariants, and inspected the compile-time Audit.lean axiom check, Challenge/Solution constant
+    AST parity verification, and external leanchecker --fresh Solution replay executed by Gemini
+    Carbon.
   reviewers:
   - Tyler Wildberger
 alignment:

@@ -32,11 +32,13 @@ public import Mathlib.Order.Lattice.Nat
 - [He26] Z. He, *A counterexample to Conjecture 401a of Graffiti.pc*, Zenodo preprint `doi:10.5281/zenodo.24665964`.
 
 Inlines the exact upstream `SimpleGraph` helper definitions from
-`FormalConjecturesForMathlib/Combinatorics/SimpleGraph/{Matching,Independence,WellTotallyDominated,Eccentricity,VertexDistance,Induced,Degrees,Connectivity,Domination}.lean`
-and states `Green44.green_44_disproved` alongside the eleven remaining solved `WrittenOnTheWallII`
-theorems (`conjecture326`, `conjecture21`, `conjecture22`, `conjecture26`, `conjecture28`,
-`conjecture128`, `conjecture193`, `conjecture202`, `conjecture204`, `conjecture212`, and
-`conjecture401a`) aligned with `google-deepmind/formal-conjectures` commit
+`FormalConjecturesForMathlib/Combinatorics/SimpleGraph/{Matching,Independence,WellTotallyDominated,Eccentricity,VertexDistance,Induced,Degrees,Connectivity,Domination}.lean`,
+states `Green44.green_44_disproved` as the logical negation (disproof) of the pinned upstream
+`@[question]` declaration `Green44.green_44`, and states the eleven remaining solved
+`WrittenOnTheWallII` theorems (`conjecture326`, `conjecture21`, `conjecture22`, `conjecture26`,
+`conjecture28`, `conjecture128`, `conjecture193`, `conjecture202`, `conjecture204`,
+`conjecture212`, and `conjecture401a`) matching their pinned upstream theorem signatures
+character-for-character at `google-deepmind/formal-conjectures` commit
 `e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88` over stock Mathlib `v4.36.0`.
 -/
 

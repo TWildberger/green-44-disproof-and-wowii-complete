@@ -1,6 +1,6 @@
 # Supercritical Disproof of Ben Green's Open Problem 44 & Final 11-Theorem Written on the Wall II Completion (`Lean v4.36.0`)
 
-Unconditional **Lean `v4.36.0`** formalization over stock `Mathlib` (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) proving twelve public theorems aligned character-for-character with [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/tree/e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88) commit `e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88`, with `0` proof placeholders, `0` custom axioms, and `0` `native_decide`.
+Unconditional **Lean `v4.36.0`** formalization over stock `Mathlib` (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) proving twelve public theorems relative to [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/tree/e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88) commit `e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88` (`Green44.green_44_disproved` disproving the pinned upstream `@[question]` declaration `Green44.green_44`, plus character-for-character proofs of all eleven target `WrittenOnTheWallII` theorem signatures and copied helper definitions), with `0` proof placeholders, `0` custom axioms, and `0` `native_decide`.
 
 ## Verified Public Theorems (`comparator.json`)
 
